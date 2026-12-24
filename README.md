@@ -2,6 +2,10 @@
 
 Plan outdoor school time around clean air. Airbell reads the hourly PM2.5 forecast for any city, shows it next to the school timetable, and finds the cleanest time for recess, PE and outdoor lessons.
 
+![Airbell with the forecast for Almaty, 25 December 2026](docs/1-plan.png)
+
+**Live:** https://asthhh.github.io/airbell/
+
 **Who it is for:** teachers and school staff in cities with winter smog or wildfire smoke, and the children they look after.
 
 ## What it does
