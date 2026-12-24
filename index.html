@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbell: plan outdoor school time around clean air</title>
+<meta name="description" content="Airbell reads the hourly PM2.5 forecast for any city and moves recess and PE to the cleanest part of the school day.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="screen">
+  <header>
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="36" height="36">Airbell</a>
+    <form id="place" class="place" autocomplete="off">
+      <label for="city">School is in</label>
+      <input id="city" value="Almaty" spellcheck="false" aria-describedby="place-msg">
+      <button>Show air</button>
+      <div id="hits" class="hits" hidden></div>
+    </form>
+    <div class="days" id="days" role="group" aria-label="Day"></div>
+  </header>
+
+  <main>
+    <section class="answer" aria-live="polite">
+      <h1 id="headline">Reading the air forecast…</h1>
+      <p id="subline"></p>
+      <p id="place-msg" class="note"></p>
+    </section>
+
+    <div class="cols">
+      <section class="book" aria-label="School day timetable">
+        <div class="book-head">
+          <h2>The school day</h2>
+          <div class="hours"><label>From <input type="time" id="from" step="1800"></label><label>to <input type="time" id="to" step="1800"></label></div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="key" id="key"></div>
+        <p class="note">Drag an activity to another time, or select it and use the arrow keys. Bars on the left show fine dust (PM2.5) at each hour, in µg/m³.</p>
+      </section>
+
+      <div class="side">
+        <section class="total" id="total" aria-live="polite"></section>
+        <section class="panel" id="panel"></section>
+        <section class="tools">
+          <button id="add" class="ghost">Add an activity</button>
+          <button id="sign" class="ghost">Print the door sign</button>
+          <button id="reset" class="ghost">Start again</button>
+        </section>
+        <section class="set">
+          <h2>About your school</h2>
+          <label class="row">Children's age <select id="age"></select></label>
+          <label class="row">Our own sensor shows now <span><input type="number" id="sensor" min="0" max="999" step="1" placeholder="–"> µg/m³</span></label>
+          <p class="note" id="sensor-msg">Optional. City forecasts can miss smoke on your street. Enter a reading and the whole day is scaled to match it.</p>
+        </section>
+      </div>
+    </div>
+
+    <details class="how">
+      <summary>How Airbell decides, and what it can't know</summary>
+      <div class="prose">
+        <p><b>Air forecast.</b> Hourly PM2.5 from the <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo Air Quality API</a>, which uses the Copernicus Atmosphere Monitoring Service (CAMS). It describes a wide area, not one playground, so a sensor at the school is better when there is one.</p>
+        <p><b>Go, slow down or stay in.</b> Colours are the <a href="https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf">US EPA air quality index</a> bands of 2024. Advice by length and effort follows the <a href="https://doh.wa.gov/sites/default/files/legacy/Documents/Pubs//334-332.pdf">Washington State guide for children's outdoor activities</a> (May 2026).</p>
+        <p><b>Dust breathed in.</b> Concentration × breathing rate × minutes. Breathing rates by age and effort are the averages in the <a href="https://19january2021snapshot.epa.gov/sites/static/files/2015-06/documents/efh_highlights_chap6.pdf">EPA Exposure Factors Handbook</a>, Table 6-2. It compares plans; it does not measure harm to a child.</p>
+        <p><b>Staying inside.</b> In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5340641">136 US classrooms</a>, on average 72% of outdoor fine dust got indoors (standard deviation 14 points). Old windows let in more and an air cleaner removes some, so your classroom will differ. Dust made inside the room is not counted.</p>
+        <p><b>Not covered.</b> Ozone and other gases, cold, ice, and children's own medical plans. A teacher or nurse always has the last word.</p>
+      </div>
+    </details>
+  </main>
+</div>
+<dialog id="signbox" aria-label="Door sign">
+  <div class="sign-tools"><div id="langs" role="group" aria-label="Language"></div><span><button id="doprint">Print</button> <button id="closesign" class="ghost">Close</button></span></div>
+  <div id="poster" class="poster"></div>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

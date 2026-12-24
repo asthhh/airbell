@@ -1,0 +1,1 @@
+{"name":"airbell","type":"module","private":true,"scripts":{"test":"node --test"}}
