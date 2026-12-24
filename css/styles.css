@@ -1,3 +1,7 @@
+@font-face{font-family:"Golos Text";src:url(../assets/fonts/golos-text-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";src:url(../assets/fonts/golos-text-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:"Golos Text";src:url(../assets/fonts/golos-text-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";src:url(../assets/fonts/golos-text-cyrillic-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0460-048F,U+0492-04AF,U+04B2-052F}
 :root{--ink:#1b2450;--soft:#5a648c;--line:#c9d8ef;--rule:#e1587a;--paper:#fff;--desk:#e6eefa;--navy:#1d2f6f;
 --good:#2f9367;--moderate:#e6bd3a;--sensitive:#e8833a;--unhealthy:#cf3f4f;--very:#7d4a9e;--hazard:#5b2333;--hour:76px;--inside:#8c98bd}
 *{box-sizing:border-box}
