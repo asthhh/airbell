@@ -191,13 +191,19 @@ const T = {
   ru: { n: 'Русский', loc: 'ru', go: 'Играем на улице!', mix: 'Сегодня гуляем, когда воздух чище.', stop: 'Воздух грязный. Играем внутри.', none: 'Сегодня прогулок нет.', a: { go: 'Идём на улицу', care: 'На улице, спокойные игры', change: 'Спокойнее: не бегаем', stop: 'На улицу нельзя', inside: 'В помещении' }, f: 'Если кашляешь или трудно дышать, сразу скажи учителю.' },
   kk: { n: 'Қазақша', loc: 'kk', go: 'Далада ойнаймыз!', mix: 'Бүгін ауа таза сағатта шығамыз.', stop: 'Ауа лас. Ішінде ойнаймыз.', none: 'Бүгін далаға шықпаймыз.', a: { go: 'Далаға шығамыз', care: 'Далада, тыныш ойындар', change: 'Баяуырақ: жүгірмейміз', stop: 'Далаға шығуға болмайды', inside: 'Ішінде' }, f: 'Жөтелсең немесе тыныс алу қиын болса, мұғалімге бірден айт.' },
 };
+// Many browsers do not know Kazakh dates, so they are written here.
+const KK = { d: ['Жексенбі', 'Дүйсенбі', 'Сейсенбі', 'Сәрсенбі', 'Бейсенбі', 'Жұма', 'Сенбі'], m: ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'] };
+function signDate(iso, loc) {
+  const d = new Date(iso + 'T12:00:00Z');
+  return loc === 'kk' ? `${KK.d[d.getUTCDay()]}, ${d.getUTCDate()} ${KK.m[d.getUTCMonth()]}` : d.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+}
 function poster() {
   const A = air(), t = T[lang], L = [...S.list].sort((x, y) => x.start - y.start), lv = L.map(a => P.advice(A, a).level);
   const say = !L.length ? t.none : lv.every(x => x === 'go') && P.band(Math.max(...L.map(a => P.meanAir(A, a.start, a.minutes)))).id === 'good' ? t.go : lv.every(x => x === 'stop' || x === 'inside') ? t.stop : t.mix;
   const col = { go: 'good', care: 'moderate', change: 'sensitive', stop: 'unhealthy', inside: 'line' };
   $('langs').innerHTML = Object.entries(T).map(([v, x]) => `<button type="button" data-l="${v}" aria-pressed="${v === lang}">${x.n}</button>`).join('');
   $('poster').lang = lang;
-  $('poster').innerHTML = `<p class="date">${new Date(feed.days[dayI] + 'T12:00:00Z').toLocaleDateString(t.loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })}</p><p class="say">${say}</p>
+  $('poster').innerHTML = `<p class="date">${signDate(feed.days[dayI], t.loc)}</p><p class="say">${say}</p>
   <table>${L.map((a, i) => `<tr><td style="border-left-color:var(--${col[lv[i]]})">${P.hhmm(a.start)}</td><td><b>${esc(a.name)}</b><br>${t.a[lv[i]]}</td></tr>`).join('')}</table><p class="foot">${t.f}</p>`;
 }
 $('sign').onclick = () => { poster(); $('signbox').showModal(); };
