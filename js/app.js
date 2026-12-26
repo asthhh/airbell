@@ -189,6 +189,7 @@ $('reset').onclick = () => { S.list = START(); S.from = 480; S.to = 960; S.base 
 const T = {
   en: { n: 'English', loc: 'en-GB', go: 'We play outside!', mix: 'Today we choose the clean hours.', stop: 'Dirty air today. We play inside.', none: 'No outdoor activities today.', a: { go: 'Go outside', care: 'Outside, calm games', change: 'Slow down: no running', stop: 'Not outside', inside: 'Inside' }, f: 'If you cough or it is hard to breathe, tell a teacher at once.' },
   ru: { n: 'Русский', loc: 'ru', go: 'Играем на улице!', mix: 'Сегодня гуляем, когда воздух чище.', stop: 'Воздух грязный. Играем внутри.', none: 'Сегодня прогулок нет.', a: { go: 'Идём на улицу', care: 'На улице, спокойные игры', change: 'Спокойнее: не бегаем', stop: 'На улицу нельзя', inside: 'В помещении' }, f: 'Если кашляешь или трудно дышать, сразу скажи учителю.' },
+  kk: { n: 'Қазақша', loc: 'kk', go: 'Далада ойнаймыз!', mix: 'Бүгін ауа таза сағатта шығамыз.', stop: 'Ауа лас. Ішінде ойнаймыз.', none: 'Бүгін далаға шықпаймыз.', a: { go: 'Далаға шығамыз', care: 'Далада, тыныш ойындар', change: 'Баяуырақ: жүгірмейміз', stop: 'Далаға шығуға болмайды', inside: 'Ішінде' }, f: 'Жөтелсең немесе тыныс алу қиын болса, мұғалімге бірден айт.' },
 };
 function poster() {
   const A = air(), t = T[lang], L = [...S.list].sort((x, y) => x.start - y.start), lv = L.map(a => P.advice(A, a).level);

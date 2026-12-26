@@ -15,7 +15,7 @@ Plan outdoor school time around clean air. Airbell reads the hourly PM2.5 foreca
 - Compares four options for one activity: as planned, the cleanest time, staying inside, and lighter games.
 - Moves all activities to the cleanest times without overlaps. Activities can be locked.
 - Scales the forecast to the school's own sensor.
-- Prints a door sign for children in English or Russian.
+- Prints a door sign for children in English, Russian or Kazakh.
 
 ## Run and test
 
